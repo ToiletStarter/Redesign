@@ -1,0 +1,13 @@
+build/
+*.rbxl
+*.rbxlx
+*.rbxl.lock
+*.rbxlx.lock
+.env
+.env.*
+!.env.example
+*.pem
+*.p12
+*.key
+secrets.*
+local.config.*

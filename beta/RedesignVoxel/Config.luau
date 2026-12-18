@@ -1,0 +1,41 @@
+return {
+	plot = {
+		width = 209,
+		height = 60,
+		depth = 209,
+		cellSize = 1,
+		chunkSize = 8,
+		remeshBatchSize = 24,
+		originX = -104.5,
+		originZ = -104.5,
+		topY = 1,
+		layers = {
+			{ from = 0, to = 1, material = "Grass" },
+			{ from = 1, to = 5, material = "Soil" },
+			{ from = 5, to = 17, material = "Clay" },
+			{ from = 17, to = 40, material = "Rock" },
+			{ from = 40, to = 60, material = "Bedrock" },
+		},
+	},
+	weapon = {
+		cooldown = 0.9,
+		projectileSpeed = 190,
+		projectileLifetime = 4,
+		craterRadius = 18,
+		craterDepth = 48,
+		maxAimDistance = 640,
+	},
+	fx = {
+		maxDebris = 32,
+		maxTrails = 12,
+		debrisLifetime = 0.8,
+		muzzleLifetime = 0.08,
+	},
+	bench = {
+		fixtureWidth = 8,
+		fixtureHeight = 8,
+		fixtureDepth = 8,
+		barrageRockets = 8,
+		frameSamples = 600,
+	},
+}

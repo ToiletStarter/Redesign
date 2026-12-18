@@ -1,0 +1,52 @@
+{
+  "name": "Redesign",
+  "servePort": 34872,
+  "tree": {
+    "$className": "DataModel",
+    "ReplicatedStorage": {
+      "$className": "ReplicatedStorage",
+      "Redesign Voxel": {
+        "$path": "beta/RedesignVoxel"
+      },
+      "Redesign Destruction": {
+        "$path": "beta/RedesignDestruction"
+      },
+      "Redesign Fx": {
+        "$path": "beta/RedesignFx"
+      },
+      "Redesign Light": {
+        "$path": "beta/RedesignLight"
+      },
+      "Redesign Bench": {
+        "$className": "Folder",
+        "BenchmarkCore": {
+          "$path": "beta/RedesignBench/BenchmarkCore.luau"
+        },
+        "BenchServer": {
+          "$path": "beta/RedesignBench/BenchServer.luau"
+        },
+        "ProductionPlotBenchmark": {
+          "$path": "beta/RedesignBench/ProductionPlotBenchmark.luau"
+        },
+        "BenchmarkClient": {
+          "$path": "beta/RedesignBench/BenchmarkClient.lua"
+        }
+      }
+    },
+    "ServerScriptService": {
+      "$className": "ServerScriptService",
+      "RedesignRuntime": {
+        "$className": "Folder",
+        "WeaponServer": {
+          "$path": "beta/RedesignRuntime/WeaponServer.server.luau"
+        }
+      }
+    },
+    "ServerStorage": {
+      "$className": "ServerStorage"
+    },
+    "StarterPack": {
+      "$className": "StarterPack"
+    }
+  }
+}

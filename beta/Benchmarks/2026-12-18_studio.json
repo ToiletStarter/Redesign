@@ -1,0 +1,115 @@
+{
+  "schema": "RedesignStudioBenchmark/v1",
+  "run_date_utc": "2026-12-18",
+  "studio_mode": "Play; local Studio server and one local client",
+  "measurement_sources": "Roblox Stats:GetTotalMemoryUsageMb, gcinfo, Heartbeat/RenderStepped frame samples, Stats descendants, os.clock; values are from tool output, not estimates",
+  "fixture_barrage": {
+    "dimensions_studs": [96, 60, 96],
+    "cell_size_studs": 1,
+    "rockets": 8,
+    "crater_radius_studs": 18,
+    "crater_depth_studs": 48,
+    "removed_cells_each_run": 186908,
+    "dirty_chunks_and_rebuilt_chunks_each_run": 752,
+    "client_frame_floor_guard_fps": 45
+  },
+  "before_after": {
+    "part_fixture": {
+      "description": "512-cell uniform 8x8x8 fixture: naive one anchored BasePart per cell versus greedy merged cuboid",
+      "before": {
+        "parts": 512,
+        "instances": 512,
+        "build_ms": 2.8955000453,
+        "process_memory_delta_mb": 0.7265625,
+        "luau_heap_delta_kb": 32
+      },
+      "after": {
+        "parts": 1,
+        "instances": 1,
+        "build_ms": 0.0785000157,
+        "process_memory_delta_mb": 0,
+        "luau_heap_delta_kb": 8
+      },
+      "observed_part_instance_reduction_ratio": 512,
+      "observed_build_speed_ratio": 36.8853,
+      "scope_limit": "uniform synthetic fixture only; not a 512x claim for the full plot"
+    },
+    "eight_rocket_fixture_barrage": {
+      "before": {
+        "chunk_size_studs": 8,
+        "remesh_batch_chunks": 3,
+        "crater_carve_total_ms": 142.3692001263,
+        "dirty_remesh_cpu_total_ms": 210.1748005953,
+        "dirty_remesh_wall_total_ms": 3957.3160997825,
+        "client_one_percent_low_fps": 48.1994,
+        "server_one_percent_low_fps": 50.2873
+      },
+      "after": {
+        "chunk_size_studs": 8,
+        "remesh_batch_chunks": 24,
+        "crater_carve_total_ms": 27.5411000475,
+        "dirty_remesh_cpu_total_ms": 205.9384998865,
+        "dirty_remesh_wall_total_ms": 453.8111998700,
+        "client_one_percent_low_fps": 52.4630,
+        "server_one_percent_low_fps": 51.0374
+      },
+      "observed_crater_carve_speed_ratio": 5.1693,
+      "observed_crater_carve_reduction_percent": 80.6552,
+      "observed_dirty_remesh_wall_speed_ratio": 8.7202,
+      "observed_dirty_remesh_wall_reduction_percent": 88.5323,
+      "dirty_remesh_cpu_speed_ratio": 1.0206,
+      "interpretation": "wall-time gain primarily reflects bounded batch scheduling (3 to 24 chunks per heartbeat); it is not an 8.7x reduction in remesh CPU work"
+    }
+  },
+  "plateau_loop": {
+    "selected_chunk_size_studs": 8,
+    "selected_remesh_batch_chunks": 24,
+    "plateau_threshold_percent": 3,
+    "three_observed_remesh_wall_totals_ms": [453.81119986996057, 453.4683999372646, 457.71819981746378],
+    "consecutive_relative_improvements_percent": [0.075538, -0.937177],
+    "plateau_reached": true,
+    "correctness": "each pass removed the expected 186908 cells and rebuilt 752 dirty chunks"
+  },
+  "production_plot_barrage": {
+    "place_plot_dimensions_studs": [209, 60, 209],
+    "voxel_size_studs": 1,
+    "chunk_size_studs": 8,
+    "baked_chunk_models": 5832,
+    "parts_before": 8019,
+    "fixture_rockets": 8,
+    "cells_removed": 195424,
+    "dirty_chunks_and_rebuilt_chunks": 744,
+    "carve_ms_total": 32.2163000237,
+    "remesh_cpu_ms_total": 211.8345012423,
+    "remesh_wall_ms_total": 385.3587999474,
+    "server_frame_worst_ms": 22.4450,
+    "server_one_percent_low_fps": 45.5861,
+    "client_frame_worst_ms": 21.1046,
+    "client_one_percent_low_fps": 48.2403,
+    "server_gc_peak_delta_kb": 4101,
+    "client_gc_peak_delta_kb": 1214,
+    "server_memory_delta_mb_clone_inclusive": 93.2695,
+    "client_memory_peak_delta_mb": 21.2461,
+    "server_network_counters_available": true,
+    "server_network_samples": 4,
+    "client_network_counters_available": false,
+    "memory_scope_note": "server delta includes cloning the full baked plot into ServerStorage for an isolated non-destructive test, then the barrage; not a terrain-only allocation delta"
+  },
+  "studio_playtest": {
+    "workspace_spawnlocation_preserved": true,
+    "workspace_rpg_preserved": true,
+    "workspace_rocket_preserved": true,
+    "tool_equipped": true,
+    "rocket_click_caused_dirty_chunk_remesh": true,
+    "changed_chunks_observed": 93,
+    "rebuilt_chunk_parts_observed": 1010,
+    "impact_crater_visually_observed": true,
+    "projectile_in_flight_visually_verified": false,
+    "note": "a recorded post-click frame showed the impact crater; a separate in-flight projectile image was not captured"
+  },
+  "acceptance": {
+    "fixture_part_reduction_over_100x": true,
+    "complete_place_100x_optimization_demonstrated": false,
+    "reason": "the 512x count is from a uniform 512-cell fixture. The complete-place naive-per-cell BasePart baseline was not instantiated because that would create 2,620,860 live parts; do not present the fixture ratio as whole-place performance"
+  }
+}

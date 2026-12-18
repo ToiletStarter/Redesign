@@ -1,0 +1,3 @@
+# Locked production track
+
+No build has been promoted here. Promotion requires repeated production-plot barrage passes with verified crater geometry and dirty-chunk remesh correctness, a recorded client 1% low of at least 45 FPS, memory/GC and replication review, and two consecutive remesh passes improving by less than 3% (or a regression that must be fixed first). Keep active work and experiments in `beta/` until every gate passes.
