@@ -4,7 +4,7 @@ Roblox voxel-terrain and rocket-destruction prototype. Active implementation liv
 
 ## Studio assets
 
-The connected Studio place `Place1` was edited in Edit mode. `Workspace.SpawnLocation`, `Workspace.rpg`, and `Workspace.Rocket` are preserved. The source rocket is named `Rocket` (capital R) in this place; the installer supports either `rocket` or `Rocket`. Cloned equipment and rocket templates are placed under `StarterPack` and `ServerStorage` respectively.
+The connected Studio place `Place1` uses `ReplicatedStorage.Models.rpg` (lowercase `rpg`) and `ReplicatedStorage.Models.Rocket` (capital `Rocket`) as source Models; the folder is exactly `Models` with a capital M. `Workspace.SpawnLocation` is preserved. The installer clones derived equipment and rocket templates into `StarterPack` and `ServerStorage` without modifying the source Models.
 
 The base plot is baked in Studio Edit mode at `Workspace.RedesignVoxelPlot`: 209 × 209 × 60 studs, 1-stud cells, centered on SpawnLocation, flush with its top, with grass/soil/clay/rock/bedrock strata. It is chunked into 8-stud `Model`s, greedy-merged into static cuboid parts, and uses `Workspace.StreamingEnabled` with a 96-stud target radius. Runtime destruction reads a sparse layer recipe plus carved-cell overrides and remeshes only dirty chunks; it does not generate the base plot at startup.
 
